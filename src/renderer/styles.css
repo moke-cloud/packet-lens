@@ -1,0 +1,348 @@
+:root {
+  --bg: #1e1e1e;
+  --bg-panel: #252526;
+  --bg-bar: #2d2d30;
+  --bg-input: #1a1a1a;
+  --border: #3e3e42;
+  --border-strong: #545458;
+  --text: #d4d4d4;
+  --text-dim: #969696;
+  --text-muted: #6e6e6e;
+  --accent: #569cd6;
+  --accent-hover: #4a8cc0;
+  --ok: #4ec9b0;
+  --warn: #d7ba7d;
+  --error: #f48771;
+  --mono: 'Cascadia Mono', 'Consolas', 'SF Mono', 'Menlo', monospace;
+  --ui: -apple-system, 'Segoe UI', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI',
+    sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--ui);
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+button,
+input {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+/* App shell --------------------------------------------------------------- */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.app__body {
+  flex: 1;
+  overflow: auto;
+  min-height: 0;
+}
+
+/* Status bar -------------------------------------------------------------- */
+
+.statusbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 12px;
+  height: 24px;
+  background: var(--bg-bar);
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-dim);
+  flex-shrink: 0;
+  user-select: text;
+}
+
+.statusbar__item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.statusbar__item--grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.statusbar__label {
+  color: var(--text-muted);
+}
+
+.statusbar__value {
+  font-family: var(--mono);
+}
+
+.statusbar__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.statusbar__dot--ok {
+  background: var(--ok);
+}
+
+.statusbar__dot--err {
+  background: var(--error);
+}
+
+/* Empty state ------------------------------------------------------------- */
+
+.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-muted);
+}
+
+.empty__hint {
+  font-size: 13px;
+  text-align: center;
+}
+
+.empty__shortcut {
+  font-family: var(--mono);
+  color: var(--text-dim);
+  padding: 2px 6px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--bg-panel);
+  margin: 0 2px;
+}
+
+/* Result panel ------------------------------------------------------------ */
+
+.result {
+  padding: 24px;
+}
+
+.result__path {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text-dim);
+  user-select: text;
+  word-break: break-all;
+  margin-bottom: 12px;
+}
+
+.result__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+
+.result__cell {
+  background: var(--bg-panel);
+  padding: 16px 20px;
+}
+
+.result__cell-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.result__cell-value {
+  font-family: var(--mono);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.result__note {
+  margin-top: 16px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.result__error {
+  padding: 12px 16px;
+  border: 1px solid var(--error);
+  background: rgba(244, 135, 113, 0.08);
+  color: var(--error);
+}
+
+.result__error-title {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.result__error-message {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text);
+}
+
+/* Missing-dependency screen ---------------------------------------------- */
+
+.missing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 24px;
+}
+
+.missing__card {
+  width: 100%;
+  max-width: 560px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  padding: 24px;
+}
+
+.missing__title {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--warn);
+}
+
+.missing__lead {
+  margin: 0 0 20px;
+  color: var(--text-dim);
+}
+
+.missing__section {
+  margin-bottom: 16px;
+}
+
+.missing__section-title {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+}
+
+.missing__link {
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 12px;
+  word-break: break-all;
+  user-select: text;
+}
+
+.missing__link--button {
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.missing__link--button:hover {
+  color: var(--accent-hover);
+}
+
+.missing__error {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--error);
+  font-family: var(--mono);
+}
+
+.missing__form {
+  display: flex;
+  gap: 6px;
+}
+
+.input {
+  flex: 1;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  padding: 5px 8px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text);
+  outline: none;
+  user-select: text;
+}
+
+.input:focus {
+  border-color: var(--accent);
+}
+
+.btn {
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  padding: 4px 14px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--bg-bar);
+  border-color: var(--text-dim);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: rgba(86, 156, 214, 0.1);
+}
+
+details {
+  margin-top: 16px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+details summary {
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+details ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  user-select: text;
+}
+
+details li {
+  font-family: var(--mono);
+  word-break: break-all;
+  margin-bottom: 2px;
+}

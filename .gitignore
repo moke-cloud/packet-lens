@@ -1,0 +1,25 @@
+node_modules/
+out/
+dist/
+.vite/
+*.log
+.DS_Store
+.env
+.env.local
+
+# OS / editor
+Thumbs.db
+.vscode/
+.idea/
+
+# Build artifacts
+release/
+*.exe
+*.dmg
+*.AppImage
+
+# Test fixtures: keep small samples in repo, ignore large ones
+test/fixtures/large/
+
+# Claude Code local settings (personal overrides, not for repo)
+.claude/settings.local.json
