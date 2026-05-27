@@ -1,6 +1,6 @@
 {
   "name": "packet-lens",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "見やすいPCAP解析GUI — Wireshark代替・トラブルシュート特化",
   "main": "out/main/index.js",
   "author": "zerozero",
@@ -36,6 +36,7 @@
     "zustand": "^4.5.5"
   },
   "devDependencies": {
+    "@electron/fuses": "^2.1.1",
     "@types/node": "^22.7.4",
     "@types/react": "^18.3.11",
     "@types/react-dom": "^18.3.0",

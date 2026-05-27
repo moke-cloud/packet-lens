@@ -12,17 +12,9 @@ files:
   - "out/**/*"
   - "package.json"
 
-# electron-fuses: 配布バイナリの硬化
-# https://www.electronjs.org/docs/latest/tutorial/fuses
-electronFuses:
-  runAsNode: false
-  enableCookieEncryption: true
-  enableNodeOptionsEnvironmentVariable: false
-  enableNodeCliInspectArguments: false
-  enableEmbeddedAsarIntegrityValidation: true
-  onlyLoadAppFromAsar: true
-  loadBrowserProcessSpecificV8Snapshot: false
-  grantFileProtocolExtraPrivileges: false
+# electron-fuses は build/afterPack.js で @electron/fuses 経由で適用
+# (electron-builder 25 はトップレベル `electronFuses` 設定を受け付けないため)
+afterPack: build/afterPack.js
 
 win:
   target:

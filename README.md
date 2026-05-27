@@ -108,7 +108,8 @@ src/
 - **IPC 入力サニタイズ**: 文字種 / 長さ / 数値範囲 / 現在開いている pcap との一致を全て検証
 - **display filter のサブセット文字種制限** で `tshark -Y` への注入を防止
 - **prod では DevTools メニュー除外**、dev のみ自動 open
-- **electron-fuses** で `RunAsNode` 無効・asar integrity 検証・onlyLoadAppFromAsar 有効
+- **electron-fuses** で `RunAsNode` 無効・`NODE_OPTIONS` 注入無効・`--inspect` 無効・OS 鍵束で cookie 暗号化（`@electron/fuses` を `afterPack` で配布バイナリに直接適用）
+- asar integrity 検証と `OnlyLoadAppFromAsar` は今回見送り（electron-builder 25 が asar integrity を埋めるタイミングと `flipFuses` の順序で互換性問題があり、有効化すると `ERR_FILE_NOT_FOUND` で起動できないため。実機確認済み）
 
 ---
 
