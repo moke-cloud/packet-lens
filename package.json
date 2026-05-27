@@ -1,6 +1,6 @@
 {
   "name": "packet-lens",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "見やすいPCAP解析GUI — Wireshark代替・トラブルシュート特化",
   "main": "out/main/index.js",
   "author": "zerozero",
@@ -23,19 +23,26 @@
     "start": "electron-vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "dist": "electron-vite build && electron-builder --config electron-builder.yml",
+    "dist:win": "electron-vite build && electron-builder --config electron-builder.yml --win",
+    "dist:mac": "electron-vite build && electron-builder --config electron-builder.yml --mac",
+    "dist:linux": "electron-vite build && electron-builder --config electron-builder.yml --linux"
   },
   "dependencies": {
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
+    "react-window": "^1.8.11",
     "zustand": "^4.5.5"
   },
   "devDependencies": {
     "@types/node": "^22.7.4",
     "@types/react": "^18.3.11",
     "@types/react-dom": "^18.3.0",
+    "@types/react-window": "^1.8.8",
     "@vitejs/plugin-react": "^4.3.2",
     "electron": "^41.7.0",
+    "electron-builder": "^25.1.8",
     "electron-vite": "^2.3.0",
     "typescript": "^5.6.2",
     "vite": "^5.4.8",

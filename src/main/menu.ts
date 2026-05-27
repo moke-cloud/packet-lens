@@ -12,16 +12,29 @@ export function buildAppMenu(
 ): Menu {
   const isMac = process.platform === 'darwin';
 
+  const sendToRenderer = (channel: string): void => {
+    const win = getWindow();
+    if (win) win.webContents.send(channel);
+  };
+
   const fileMenu: MenuItemConstructorOptions = {
     label: 'ファイル',
     submenu: [
       {
         label: 'PCAP を開く...',
         accelerator: 'CmdOrCtrl+O',
-        click: () => {
-          const win = getWindow();
-          if (win) win.webContents.send(IpcChannel.MenuOpenPcap);
-        },
+        click: () => sendToRenderer(IpcChannel.MenuOpenPcap),
+      },
+      { type: 'separator' },
+      {
+        label: 'フィルタ式をコピー',
+        accelerator: 'CmdOrCtrl+Shift+F',
+        click: () => sendToRenderer(IpcChannel.MenuCopyDisplayFilter),
+      },
+      {
+        label: '選択範囲を pcap で保存...',
+        accelerator: 'CmdOrCtrl+Shift+S',
+        click: () => sendToRenderer(IpcChannel.MenuSaveFiltered),
       },
       { type: 'separator' },
       isMac ? { role: 'close' } : { role: 'quit', label: '終了' },
@@ -55,14 +68,15 @@ export function buildAppMenu(
       {
         label: 'Wireshark をダウンロード',
         click: () => {
-          // ハードコード URL のみ openExternal に渡す（IPC 経由ではない）
           void shell.openExternal('https://www.wireshark.org/download.html');
         },
       },
       {
         label: `PacketLens について (v${app.getVersion()})`,
         click: () => {
-          // Phase 6 でダイアログ実装予定
+          const win = getWindow();
+          if (!win) return;
+          void shell.openExternal('https://github.com/moke-cloud/packet-lens');
         },
       },
     ],
