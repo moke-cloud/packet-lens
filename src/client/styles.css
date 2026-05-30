@@ -1,23 +1,43 @@
 :root {
-  --bg: #1e1e1e;
-  --bg-panel: #252526;
-  --bg-bar: #2d2d30;
-  --bg-input: #1a1a1a;
-  --bg-row-hover: #2a2a2c;
-  --bg-row-sel: rgba(86, 156, 214, 0.18);
-  --border: #3e3e42;
-  --border-strong: #545458;
-  --text: #d4d4d4;
-  --text-dim: #969696;
-  --text-muted: #6e6e6e;
-  --accent: #569cd6;
-  --accent-hover: #4a8cc0;
-  --ok: #4ec9b0;
-  --warn: #d7ba7d;
-  --error: #f48771;
+  /* Base surfaces — neutral zinc/slate, Linear / GitHub-dark inspired */
+  --bg: #18181b;
+  --bg-panel: #1f1f23;
+  --bg-bar: #1c1c20;
+  --bg-input: #161619;
+  --bg-elev: #27272d;
+  --bg-row-hover: rgba(255, 255, 255, 0.04);
+  --bg-row-sel: rgba(132, 160, 214, 0.14);
+
+  /* Hairline borders — low-contrast, like Linear */
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  /* Text */
+  --text: #e4e4e7;
+  --text-dim: #a1a1aa;
+  --text-muted: #71717a;
+
+  /* Accent — restrained desaturated blue; used only for interaction/selection */
+  --accent: #8aa6d6;
+  --accent-hover: #a6bee6;
+
+  /* Semantic — only where meaning matters */
+  --ok: #4ade80;
+  --warn: #facc15;
+  --error: #f87171;
+
+  /* Scale tokens */
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-lg: 10px;
+  --ring: 0 0 0 2px rgba(138, 166, 214, 0.35);
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-2: 0 8px 28px rgba(0, 0, 0, 0.45);
+  --t: 120ms cubic-bezier(0.4, 0, 0.2, 1);
+
   --mono: 'Cascadia Mono', 'Consolas', 'SF Mono', 'Menlo', monospace;
-  --ui: -apple-system, 'Segoe UI', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI',
-    sans-serif;
+  --ui: -apple-system, 'Inter', 'Segoe UI', 'Hiragino Kaku Gothic ProN',
+    'Yu Gothic UI', sans-serif;
 }
 
 * {
@@ -46,6 +66,53 @@ input {
   color: inherit;
 }
 
+button {
+  transition: background var(--t), color var(--t), border-color var(--t),
+    box-shadow var(--t);
+}
+
+/* Keyboard focus ring (mouse clicks stay clean) */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
+  border-radius: var(--radius-sm);
+}
+
+::selection {
+  background: rgba(138, 166, 214, 0.3);
+}
+
+/* Modern thin scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.22);
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
 /* App shell --------------------------------------------------------------- */
 
 .app {
@@ -67,14 +134,16 @@ input {
   background: var(--bg-bar);
   border-bottom: 1px solid var(--border);
   flex-shrink: 0;
+  padding: 0 4px;
+  gap: 2px;
 }
 
 .tabbar__tab {
   background: transparent;
   border: none;
-  border-right: 1px solid var(--border);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
   color: var(--text-dim);
-  padding: 7px 16px;
+  padding: 8px 14px;
   cursor: pointer;
   font-size: 12px;
   display: flex;
@@ -88,10 +157,9 @@ input {
 }
 
 .tabbar__tab--active {
-  color: var(--accent);
-  background: var(--bg);
-  border-bottom: 2px solid var(--accent);
-  padding-bottom: 5px;
+  color: var(--text);
+  background: transparent;
+  box-shadow: inset 0 -2px 0 var(--accent);
 }
 
 .tabbar__badge {
@@ -129,8 +197,8 @@ input {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  background: rgba(86, 156, 214, 0.15);
-  border: 1px solid rgba(86, 156, 214, 0.5);
+  background: rgba(138, 166, 214, 0.15);
+  border: 1px solid rgba(138, 166, 214, 0.5);
   border-radius: 11px;
   padding: 1px 4px 1px 10px;
   font-family: var(--mono);
@@ -222,14 +290,14 @@ input {
   bottom: 36px;
   left: 50%;
   transform: translateX(-50%);
-  background: var(--bg-panel);
+  background: var(--bg-elev);
   border: 1px solid var(--border-strong);
-  padding: 8px 16px;
+  padding: 9px 16px;
   font-size: 12px;
   font-family: var(--mono);
   color: var(--text);
-  border-radius: 4px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-2);
   user-select: text;
   max-width: 60vw;
   overflow: hidden;
@@ -300,8 +368,8 @@ input {
 .view__chip {
   display: inline-flex;
   align-items: center;
-  background: rgba(86, 156, 214, 0.15);
-  border: 1px solid rgba(86, 156, 214, 0.5);
+  background: rgba(138, 166, 214, 0.15);
+  border: 1px solid rgba(138, 166, 214, 0.5);
   border-radius: 10px;
   padding: 1px 8px;
   font-family: var(--mono);
@@ -351,6 +419,7 @@ input {
 
 .endpoints__row {
   cursor: pointer;
+  transition: background var(--t);
 }
 
 .endpoints__row:hover {
@@ -364,7 +433,7 @@ input {
 
 .endpoints__row td {
   padding: 4px 10px;
-  border-bottom: 1px solid rgba(62, 62, 66, 0.5);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   vertical-align: middle;
   font-family: var(--mono);
 }
@@ -433,20 +502,20 @@ input {
 
 .badge--ok {
   color: var(--ok);
-  border-color: rgba(78, 201, 176, 0.45);
-  background: rgba(78, 201, 176, 0.08);
+  border-color: rgba(74, 222, 128, 0.45);
+  background: rgba(74, 222, 128, 0.08);
 }
 
 .badge--warn {
   color: var(--warn);
-  border-color: rgba(215, 186, 125, 0.45);
-  background: rgba(215, 186, 125, 0.1);
+  border-color: rgba(250, 204, 21, 0.45);
+  background: rgba(250, 204, 21, 0.1);
 }
 
 .badge--err {
   color: var(--error);
-  border-color: rgba(244, 135, 113, 0.45);
-  background: rgba(244, 135, 113, 0.1);
+  border-color: rgba(248, 113, 113, 0.45);
+  background: rgba(248, 113, 113, 0.1);
 }
 
 .badge--muted {
@@ -537,7 +606,7 @@ input {
 
 .packetlist__truncated {
   padding: 4px 10px;
-  background: rgba(215, 186, 125, 0.1);
+  background: rgba(250, 204, 21, 0.1);
   border-bottom: 1px solid var(--warn);
   color: var(--warn);
   font-size: 11px;
@@ -583,8 +652,9 @@ input {
 }
 
 .packetlist__row {
-  border-bottom: 1px solid rgba(62, 62, 66, 0.4);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.045);
   cursor: pointer;
+  transition: background var(--t);
 }
 
 .packetlist__row:hover {
@@ -671,19 +741,22 @@ input {
 .detail__tab {
   background: transparent;
   border: 1px solid var(--border);
+  border-radius: var(--radius);
   color: var(--text-dim);
-  padding: 2px 10px;
+  padding: 2px 11px;
   cursor: pointer;
   font-size: 11px;
 }
 
 .detail__tab:hover {
   color: var(--text);
+  background: var(--bg-row-hover);
 }
 
 .detail__tab--active {
-  color: var(--accent);
-  border-color: var(--accent);
+  color: var(--text);
+  border-color: var(--border-strong);
+  background: var(--bg-elev);
 }
 
 .detail__body {
@@ -775,7 +848,7 @@ input {
 }
 
 .hexview__line--match {
-  background: rgba(86, 156, 214, 0.07);
+  background: rgba(138, 166, 214, 0.07);
 }
 
 .hexview__offset {
@@ -795,7 +868,7 @@ input {
 }
 
 .hexview__byte--hi {
-  background: rgba(86, 156, 214, 0.35);
+  background: rgba(138, 166, 214, 0.35);
   color: var(--text);
 }
 
@@ -813,10 +886,10 @@ input {
 
 .http__card {
   border: 1px solid var(--border);
-  border-radius: 3px;
-  padding: 6px 10px;
+  border-radius: var(--radius);
+  padding: 7px 11px;
   margin-bottom: 6px;
-  background: var(--bg);
+  background: var(--bg-panel);
   font-family: var(--mono);
   font-size: 12px;
 }
@@ -929,11 +1002,13 @@ input {
 .errors__card {
   border: 1px solid var(--border);
   border-left-width: 3px;
+  border-radius: var(--radius);
   padding: 8px 12px;
   margin-bottom: 6px;
-  background: var(--bg);
+  background: var(--bg-panel);
   font-family: var(--mono);
   font-size: 12px;
+  transition: background var(--t);
 }
 
 .errors__card--critical {
@@ -971,12 +1046,12 @@ input {
 
 .errors__sev--critical,
 .errors__sev--high {
-  background: rgba(244, 135, 113, 0.16);
+  background: rgba(248, 113, 113, 0.16);
   color: var(--error);
 }
 
 .errors__sev--medium {
-  background: rgba(215, 186, 125, 0.16);
+  background: rgba(250, 204, 21, 0.16);
   color: var(--warn);
 }
 
@@ -1012,7 +1087,7 @@ input {
 .result__error {
   padding: 12px 16px;
   border: 1px solid var(--error);
-  background: rgba(244, 135, 113, 0.08);
+  background: rgba(248, 113, 113, 0.08);
   color: var(--error);
 }
 
@@ -1042,6 +1117,8 @@ input {
   max-width: 560px;
   background: var(--bg-panel);
   border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-2);
   padding: 24px;
 }
 
@@ -1108,30 +1185,38 @@ input {
   flex: 1;
   background: var(--bg-input);
   border: 1px solid var(--border);
-  padding: 5px 8px;
+  border-radius: var(--radius);
+  padding: 5px 9px;
   font-family: var(--mono);
   font-size: 12px;
   color: var(--text);
   outline: none;
   user-select: text;
+  transition: border-color var(--t), box-shadow var(--t);
+}
+
+.input::placeholder {
+  color: var(--text-muted);
 }
 
 .input:focus {
   border-color: var(--accent);
+  box-shadow: var(--ring);
 }
 
 .btn {
-  background: transparent;
-  border: 1px solid var(--border-strong);
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   color: var(--text);
-  padding: 4px 14px;
+  padding: 5px 14px;
   cursor: pointer;
   font-size: 12px;
 }
 
 .btn:hover:not(:disabled) {
-  background: var(--bg-bar);
-  border-color: var(--text-dim);
+  background: #303036;
+  border-color: var(--border-strong);
 }
 
 .btn:disabled {
@@ -1140,12 +1225,15 @@ input {
 }
 
 .btn--primary {
-  border-color: var(--accent);
-  color: var(--accent);
+  background: var(--accent);
+  border-color: transparent;
+  color: #15171c;
+  font-weight: 600;
 }
 
 .btn--primary:hover:not(:disabled) {
-  background: rgba(86, 156, 214, 0.1);
+  background: var(--accent-hover);
+  border-color: transparent;
 }
 
 details {
@@ -1210,9 +1298,15 @@ details li {
 .dropzone__inner {
   text-align: center;
   padding: 48px 64px;
-  border: 2px dashed var(--border-strong);
-  border-radius: 10px;
-  transition: border-color 0.15s, background 0.15s;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-panel);
+  transition: border-color var(--t), background var(--t), box-shadow var(--t);
+}
+
+.dropzone:hover .dropzone__inner,
+.dropzone--active .dropzone__inner {
+  box-shadow: var(--shadow-1);
 }
 
 .dropzone:hover .dropzone__inner,
@@ -1238,8 +1332,10 @@ details li {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(30, 30, 30, 0.82);
-  border: 3px dashed var(--accent);
+  background: rgba(15, 15, 18, 0.7);
+  backdrop-filter: blur(3px);
+  border: 2px dashed var(--accent);
+  border-radius: var(--radius-lg);
   color: var(--text);
   font-size: 22px;
   z-index: 1000;
