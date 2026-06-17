@@ -18,6 +18,10 @@ release/
 *.dmg
 *.AppImage
 
+# Server runtime temp (uploaded pcap sessions)
+.packet-lens-data/
+tmp/
+
 # Test fixtures: keep small samples in repo, ignore large ones
 test/fixtures/large/
 

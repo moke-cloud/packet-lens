@@ -208,68 +208,29 @@ export interface TcpStreamData {
   chunks: TcpStreamChunk[];
 }
 
-/* --------------------------------- IPC ----------------------------------- */
+/* --------------------------------- Web API ------------------------------- */
 
-export interface OpenPcapResult {
+/** POST /api/pcap のレスポンス。解析はサーバーで非同期に進む。 */
+export interface UploadResponse {
+  sessionId: string;
+  fileName: string;
+  fileSize: number;
+  kind: 'pcap' | 'pcapng';
+}
+
+/** GET /api/health のレスポンス。 */
+export interface HealthResponse {
   ok: boolean;
-  filePath: string | null;
-  summary: AnalysisSummary | null;
-  error: string | null;
+  tshark: TsharkStatus;
 }
 
-export interface SaveFilteredArgs {
-  filePath: string;
-  displayFilter: string;
-}
-
-export interface SaveFilteredResult {
-  ok: boolean;
-  outputPath: string | null;
-  error: string | null;
-}
-
-export interface CopyDisplayFilterResult {
-  ok: boolean;
-  filter: string;
-  error: string | null;
-}
-
-export const IpcChannel = {
-  CheckTshark: 'tshark:check',
-  SetTsharkPath: 'tshark:set-path',
-  OpenPcap: 'pcap:open',
-  GetPacketDetail: 'pcap:get-packet-detail',
-  FollowTcpStream: 'pcap:follow-tcp-stream',
-  SaveFilteredPcap: 'pcap:save-filtered',
-  WriteClipboard: 'app:write-clipboard',
-  OpenExternal: 'shell:open-external',
-  MenuOpenPcap: 'menu:open-pcap',
-  MenuCopyDisplayFilter: 'menu:copy-display-filter',
-  MenuSaveFiltered: 'menu:save-filtered',
-} as const;
-
-export type IpcChannelName = (typeof IpcChannel)[keyof typeof IpcChannel];
-
-export interface PacketDetailRequest {
-  filePath: string;
-  frameNumber: number;
-}
-
-export interface FollowStreamRequest {
-  filePath: string;
-  streamIndex: number;
-}
-
-export interface RendererApi {
-  checkTshark(): Promise<TsharkStatus>;
-  setTsharkPath(path: string): Promise<TsharkStatus>;
-  openPcap(): Promise<OpenPcapResult>;
-  getPacketDetail(req: PacketDetailRequest): Promise<PacketDetail | null>;
-  followTcpStream(req: FollowStreamRequest): Promise<TcpStreamData | null>;
-  saveFilteredPcap(args: SaveFilteredArgs): Promise<SaveFilteredResult>;
-  writeClipboard(text: string): Promise<boolean>;
-  openExternal(url: string): Promise<boolean>;
-  onMenuOpenPcap(handler: () => void): () => void;
-  onMenuCopyDisplayFilter(handler: () => void): () => void;
-  onMenuSaveFiltered(handler: () => void): () => void;
-}
+/**
+ * GET /api/pcap/:id/events (SSE) で配信される解析イベント。
+ *  - progress: 解析中のパケット数
+ *  - summary:  解析完了。AnalysisSummary を伴う（これで stream 終了）
+ *  - error:    解析失敗（これで stream 終了）
+ */
+export type AnalysisEvent =
+  | { type: 'progress'; parsed: number }
+  | { type: 'summary'; summary: AnalysisSummary }
+  | { type: 'error'; message: string };
